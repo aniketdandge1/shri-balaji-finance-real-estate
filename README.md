@@ -45,6 +45,9 @@ npm run build
 
 The hero photograph and display fonts are loaded from Unsplash and Google Fonts.
 
-When deploying to a static host, configure it to serve `index.html` for
-unmatched paths so direct visits and refreshes on routes such as `/services`
-continue to load the app.
+The GitHub Pages deployment workflow copies the built app to `404.html`, so
+normal browser routes such as `/services` continue to work on refresh. The
+Vite base path is configured for the `shri-balaji-finance-real-estate`
+repository; update it in `vite.config.ts` if you use a different repository
+name. Other static hosts should be configured to serve the app for unmatched
+paths.

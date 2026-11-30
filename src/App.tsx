@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
-  HashRouter,
+  BrowserRouter,
   Navigate,
   Route,
   Routes,
@@ -80,13 +80,13 @@ function App() {
   }
 
   return (
-    <HashRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <RoutedSite
         isDark={isDark}
         isThemeSwitching={isThemeSwitching}
         onThemeToggle={onThemeToggle}
       />
-    </HashRouter>
+    </BrowserRouter>
   )
 }
 
