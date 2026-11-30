@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'DM Sans', 'Segoe UI', sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --color-canvas: var(--paper);
+  --color-panel: var(--surface);
+  --color-deep: var(--deep-surface);
+  --color-ink: var(--ink);
+  --color-primary: var(--orange);
+  --color-accent: var(--gold);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-line: var(--border);
+  --color-icon-surface: var(--icon-surface);
+}
+
+:root {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  color: #26342a;
+  background: #f4eedc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+
+  --ink: #26342a;
+  --deep-surface: #1b3024;
+  --deep-surface-hover: #2b4433;
+  --orange: #a7462d;
+  --orange-hover: #873722;
+  --gold: #a78338;
+  --gold-soft: #d7b86b;
+  --paper: #f4eedc;
+  --surface: #fffaf0;
+  --text-muted: #595f52;
+  --text-soft: #6d7265;
+  --text-faint: #878777;
+  --brand-muted: #39483a;
+  --border: rgba(48, 57, 39, 0.15);
+  --border-soft: rgba(48, 57, 39, 0.09);
+  --border-strong: rgba(167, 131, 56, 0.42);
+  --icon-surface: #eae2cd;
+  --photo-surface: #ded4bc;
+  --photo-outline: #a78338;
+  --caption-surface: rgba(255, 250, 240, 0.95);
+  --serif: 'Playfair Display', Georgia, serif;
+  --display: 'Playfair Display', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@layer base {
+  html {
+    @apply min-w-[320px] scroll-smooth;
+    scroll-padding-top: 90px;
+  }
+
+  body {
+    @apply m-0 min-w-[320px] bg-canvas text-ink font-sans;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  ::selection {
+    color: #fff;
+    background: var(--orange);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 4px;
+  }
+}
+
+.site-shell[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #f3ecd9;
+  --deep-surface: #101d15;
+  --deep-surface-hover: #203326;
+  --orange: #df8050;
+  --orange-hover: #ef9b6b;
+  --gold: #d6b25b;
+  --gold-soft: #ebd18e;
+  --paper: #111b15;
+  --surface: #19271d;
+  --text-muted: #c1c3ad;
+  --text-soft: #a7ad99;
+  --text-faint: #879483;
+  --brand-muted: #d4dfcb;
+  --border: rgba(212, 188, 119, 0.18);
+  --border-soft: rgba(243, 236, 217, 0.1);
+  --border-strong: rgba(214, 178, 91, 0.42);
+  --icon-surface: #223127;
+  --photo-surface: #243227;
+  --photo-outline: #d6b25b;
+  --caption-surface: rgba(21, 32, 24, 0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
